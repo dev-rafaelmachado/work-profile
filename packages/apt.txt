@@ -1,0 +1,52 @@
+# Pacotes do apt (Ubuntu 26.04). Uma linha pode ter vários pacotes; '#' comenta.
+# hypridle, hyprlock, hyprpicker e xdg-desktop-portal-hyprland NÃO entram aqui:
+# as versões do apt são antigas e misturam bibliotecas com as compiladas em /usr/local.
+
+# --- Compilação (cadeia do Hyprland, Quickshell e ferramentas hypr*) ---
+build-essential g++-16 cmake ninja-build meson pkg-config git curl wget unzip zstd binutils
+python3-venv python3-dev
+liblua5.5-dev libinput-dev libxkbcommon-dev libre2-dev libmuparser-dev libtomlplusplus-dev
+libpugixml-dev libdisplay-info-dev libseat-dev libgbm-dev libudis86-dev libzip-dev librsvg2-dev
+libspng-dev libmagic-dev libwebp-dev libjxl-dev hwdata libpixman-1-dev libxcursor-dev
+libxcb-icccm4-dev libxcb-errors-dev libxcb-res0-dev libxcb-composite0-dev libxcb-xfixes0-dev
+libxcb-render-util0-dev libxcb-util-dev libxcb-ewmh-dev libsdbus-c++-dev libiniparser-dev
+libheif-dev libgles-dev libegl-dev libcairo2-dev libpango1.0-dev uuid-dev libwayland-dev
+wayland-protocols libdrm-dev xwayland libeis-dev liblcms2-dev libcanberra-dev glslang-dev
+glslang-tools libreadline-dev libgtest-dev libpam0g-dev libpolkit-agent-1-dev
+libpolkit-qt6-1-dev libglib2.0-dev libjpeg-dev libavif-dev libgles2-mesa-dev libffi-dev
+libexpat1-dev libxml2-dev libcli11-dev libjemalloc-dev libdwarf-dev libzstd-dev libunwind-dev
+libabsl-dev
+
+# --- Qt 6 / QML (Quickshell e o shell end4-pC) ---
+qt6-declarative-dev qt6-base-dev qt6-base-private-dev qt6-declarative-private-dev qt6-svg-dev
+qt6-wayland-dev qt6-wayland-private-dev qt6-shadertools-dev spirv-tools libvulkan-dev
+libpipewire-0.3-dev libxcb1-dev qt6-5compat-dev qt6-image-formats-plugins qt6-multimedia-dev
+qt6-positioning-dev qt6-quicktimeline-dev qt6-sensors-dev qt6-tools-dev qt6-translations-l10n
+qt6-virtualkeyboard-dev qt6-virtualkeyboard-plugin qml6-module-org-kde-kirigami kdialog
+libkf6syntaxhighlighting-dev qml6-module-qtquick-controls qml6-module-qtquick-layouts
+qml6-module-qtquick-effects qml6-module-qt5compat-graphicaleffects qml6-module-qtmultimedia
+qml6-module-qtpositioning qml6-module-qtsensors qml6-module-qtquick-virtualkeyboard
+qml6-module-qtquick-shapes qml6-module-qtquick-window qml6-module-qtqml-workerscript
+qml6-module-qtquick-dialogs qml6-module-qtquick-templates qml6-module-qtcore
+qml6-module-qt-labs-folderlistmodel qml6-module-qt-labs-platform qml6-module-qtquick-particles
+qml6-module-qtwayland-compositor qml6-module-org-kde-syntaxhighlighting
+plasma-integration qt6-style-kvantum qt6ct
+
+# --- Ambiente (dependências do end-4 / illogical-impulse) ---
+cava pavucontrol-qt wireplumber pipewire-pulse libdbusmenu-gtk3-4 playerctl geoclue-2.0
+geoclue-2-demo brightnessctl ddcutil bc cliphist ripgrep jq xdg-user-dirs rsync eza
+fontconfig fonts-jetbrains-mono fonts-noto-color-emoji fonts-space-grotesk bibata-cursor-theme
+wl-clipboard bluedevil gnome-keyring network-manager plasma-nm polkit-kde-agent-1 dolphin
+systemsettings libkf6config-bin libtinyxml2-dev libgtkmm-3.0-dev libgtksourceviewmm-3.0-dev
+libcairomm-1.0-dev xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk clang
+libgtk-4-dev libadwaita-1-dev libsoup-3.0-dev libportal-gtk4-dev gobject-introspection
+libgirepository-2.0-dev libgirepository1.0-dev slurp grim swappy tesseract-ocr
+tesseract-ocr-eng wf-recorder upower wtype ydotool fuzzel imagemagick translate-shell wlogout
+qalc libqalculate-dev foot bluez kde-config-gtk-style breeze breeze-icon-theme sassc
+mesa-utils systemd-container ffmpeg libgtk4-layer-shell0 gnome-text-editor gnome-calculator
+
+# --- Terminal ---
+kitty fish starship fastfetch btop zsh
+
+# --- Ferramentas de dev ---
+tmux neovim fzf fd-find bat zoxide lazygit glow git-delta micro
