@@ -1,0 +1,7 @@
+{
+    "eDP-1": {
+        "leftLayout": ["workspaces"],
+        "middleLayout": ["clockWidget"],
+        "rightLayout": ["batteryIndicator"]
+    }
+}

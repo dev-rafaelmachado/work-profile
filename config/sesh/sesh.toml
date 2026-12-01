@@ -1,0 +1,34 @@
+# sesh — sessões configuradas (aparecem no seletor com prefix + o)
+# Docs: https://github.com/joshmedeski/sesh
+
+[default_session]
+# O que roda ao criar uma sessão a partir de uma pasta qualquer (zoxide)
+startup_command = ""
+preview_command = "eza --all --git --icons --color=always --group-directories-first {}"
+
+[[session]]
+name = "dotfiles"
+path = "~/.config"
+startup_command = "nvim"
+
+[[session]]
+name = "tmux-config"
+path = "~/.config/tmux"
+startup_command = "nvim tmux.conf"
+
+# Exemplo de projeto com layout: janela 1 nvim, janela 2 lazygit, janela 3 dev server.
+# Descomente e ajuste o path:
+#
+# [[session]]
+# name = "meu-projeto"
+# path = "~/projetos/meu-projeto"
+# startup_command = "nvim"
+# windows = ["git", "server"]
+#
+# [[window]]
+# name = "git"
+# startup_script = "lazygit"
+#
+# [[window]]
+# name = "server"
+# startup_script = "npm run dev"

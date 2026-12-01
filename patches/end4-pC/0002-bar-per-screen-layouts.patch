@@ -1,0 +1,58 @@
+diff --git a/modules/ii/bar/Bar.qml b/modules/ii/bar/Bar.qml
+index c3e3cec..924cc17 100644
+--- a/modules/ii/bar/Bar.qml
++++ b/modules/ii/bar/Bar.qml
+@@ -170,6 +170,7 @@ Scope {
+ 
+                     BarContent {
+                         id: barContent
++                        screenName: barLoader.modelData?.name ?? ""
+                         
+                         implicitHeight: Appearance.sizes.barHeight
+                         anchors {
+diff --git a/modules/ii/bar/BarContent.qml b/modules/ii/bar/BarContent.qml
+index 6f7c1d1..46566dd 100644
+--- a/modules/ii/bar/BarContent.qml
++++ b/modules/ii/bar/BarContent.qml
+@@ -1,6 +1,7 @@
+ import QtQuick
+ import QtQuick.Layouts
+ import Quickshell
++import Quickshell.Io
+ import Quickshell.Services.UPower
+ import Quickshell.Services.SystemTray
+ import qs
+@@ -41,9 +42,30 @@ Item {
+         return layout.filter(name => name !== "sysTray")
+     }
+ 
+-    readonly property var effectiveLeftLayout:   filterLayout(Config.options.bar.layouts.leftLayout)
+-    readonly property var effectiveMiddleLayout: filterLayout(Config.options.bar.layouts.middleLayout)
+-    readonly property var effectiveRightLayout:  filterLayout(Config.options.bar.layouts.rightLayout)
++    // Per-screen layout override (local patch): ~/.config/illogical-impulse/bar-screens.json
++    // maps a screen name (e.g. "eDP-1") to { leftLayout, middleLayout, rightLayout }.
++    // Screens not listed there use the global bar.layouts.
++    property string screenName: ""
++    property var screenLayouts: ({})
++    FileView {
++        path: `${Directories.shellConfig}/bar-screens.json`
++        watchChanges: true
++        onFileChanged: reload()
++        onLoaded: {
++            try { root.screenLayouts = JSON.parse(text()) ?? {} }
++            catch (e) { console.warn("[BarContent] bar-screens.json invalid:", e); root.screenLayouts = {} }
++        }
++        onLoadFailed: root.screenLayouts = {}
++    }
++    readonly property var screenOverride: root.screenLayouts[root.screenName] ?? null
++    function layoutFor(key) {
++        const o = root.screenOverride
++        return (o && Array.isArray(o[key])) ? o[key] : Config.options.bar.layouts[key]
++    }
++
++    readonly property var effectiveLeftLayout:   filterLayout(layoutFor("leftLayout"))
++    readonly property var effectiveMiddleLayout: filterLayout(layoutFor("middleLayout"))
++    readonly property var effectiveRightLayout:  filterLayout(layoutFor("rightLayout"))
+ 
+     function getWidgetUrl(name) {
+         if (!name) return "";

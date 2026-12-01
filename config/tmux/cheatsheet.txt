@@ -1,0 +1,39 @@
+  PREFIX = Ctrl+a                          (q pra sair)
+
+  SESSÕES
+    prefix o / s    seletor sesh (sessões, projetos, zoxide)
+                      ^a tudo ^t tmux ^g config ^x zoxide
+                      ^f buscar pasta ^d matar sessão
+    prefix L        última sessão
+    prefix N        nova sessão com nome
+    prefix S        árvore clássica de sessões/janelas
+    prefix $        renomear sessão     prefix X  matar sessão
+
+  JANELAS
+    Alt+1..9        ir pra janela N     Alt+[ / Alt+]  ant/próx
+    prefix c        nova janela         prefix Ctrl+a  última janela
+    prefix ,        renomear            prefix < / >   mover janela
+
+  PAINÉIS
+    prefix | / -    split vertical / horizontal
+    Ctrl+h/j/k/l    navegar (funciona junto com o nvim)
+    prefix H/J/K/L  redimensionar       prefix z  zoom
+    prefix x        fechar painel       prefix Ctrl+l  limpar tela
+
+  POPUPS
+    prefix p / Alt+p   terminal scratch (abre/fecha)
+    prefix g        lazygit             prefix y  yazi
+    prefix b        btop                prefix ?  esta ajuda
+
+  COPIAR / COLAR
+    mouse           arrastar copia · duplo clique palavra · triplo linha
+    Ctrl+v          cola o clipboard (no nvim continua visual block)
+    prefix v        copy mode: v seleciona, Ctrl+v bloco, y copia
+    prefix f        hints (URL/hash/path) → letra copia, Shift+letra cola
+    prefix Tab      extrakto: busca fuzzy no texto da tela
+
+  OUTROS
+    prefix m        avisar quando o comando do painel terminar
+    prefix r        recarregar config
+    prefix I / U    instalar / atualizar plugins
+    prefix Ctrl+s / Ctrl+r   salvar / restaurar sessões (auto a cada 10min)

@@ -1,0 +1,47 @@
+/* hyprshell (alternador Super+Tab) com as cores Material You do shell.
+   Gerado pelo matugen a cada troca de wallpaper (templates.hyprshell no config.toml).
+   Fundo a 60% de opacidade; o blur vem do Hyprland (custom/rules.lua). */
+:root {
+    --border-color: rgba({{colors.outline_variant.default.red}}, {{colors.outline_variant.default.green}}, {{colors.outline_variant.default.blue}}, 0.5);
+    --border-color-active: {{colors.primary.default.hex}};
+    --bg-color: rgba({{colors.surface_container_high.default.red}}, {{colors.surface_container_high.default.green}}, {{colors.surface_container_high.default.blue}}, 0.6);
+    --bg-color-hover: rgba({{colors.surface_container_highest.default.red}}, {{colors.surface_container_highest.default.green}}, {{colors.surface_container_highest.default.blue}}, 0.8);
+    --bg-window-color: rgba({{colors.surface_container.default.red}}, {{colors.surface_container.default.green}}, {{colors.surface_container.default.blue}}, 0.6);
+    --text-color: {{colors.on_surface.default.hex}};
+    --border-radius: 16px;
+    --border-size: 2px;
+    --border-style: solid;
+    --window-padding: 10px;
+}
+
+/* Painel: sem o brilho em volta, cantos como os do shell */
+.monitor {
+    box-shadow: none;
+    border-width: 1px;
+    border-radius: 24px;
+    padding: var(--window-padding);
+    color: var(--text-color);
+}
+
+/* Cartões: os botões herdam sombra/gradiente do tema GTK; zera tudo */
+.client {
+    box-shadow: none;
+    background-image: none;
+    outline: none;
+    color: var(--text-color);
+    border-color: transparent;
+    margin: 3px;
+    transition: background-color 120ms ease, border-color 120ms ease;
+}
+.client:hover {
+    background-image: none;
+    box-shadow: none;
+}
+.client.active {
+    border-color: var(--border-color-active);
+    background: rgba({{colors.primary.default.red}}, {{colors.primary.default.green}}, {{colors.primary.default.blue}}, 0.18);
+}
+.client label {
+    color: var(--text-color);
+    font-size: 0.95rem;
+}

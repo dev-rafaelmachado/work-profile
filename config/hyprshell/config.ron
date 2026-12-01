@@ -1,0 +1,18 @@
+// hyprshell: só o alternador (Super+Tab). Overview e launcher ficam com o shell (end4-pC).
+(
+    version: 4,
+    windows: (
+        scale: 8.5,
+        items_per_row: 5,
+        overview: None,
+        switch: (
+            modifier: "super",
+            key: "Tab",
+            filter_by: [],              // todas as janelas, de todos os monitores e workspaces
+            switch_workspaces: false,   // alterna janelas, não workspaces
+            exclude_workspaces: "",
+            kill_key: 'q',
+        ),
+        switch_2: None,
+    ),
+)
